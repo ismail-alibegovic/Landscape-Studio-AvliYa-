@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ImageReveal } from "./image-reveal";
+import { SweepHeading } from "./sweep-heading";
 
 const IMAGES = [
   {
@@ -11,6 +12,7 @@ const IMAGES = [
     span: "lg:col-span-7",
     aspect: "aspect-[16/11]",
     direction: "left" as const,
+    parallax: -20,
   },
   {
     src: "/images/gallery-2.png",
@@ -18,6 +20,7 @@ const IMAGES = [
     span: "lg:col-span-5",
     aspect: "aspect-[4/5] lg:aspect-auto lg:h-full",
     direction: "right" as const,
+    parallax: 20,
   },
   {
     src: "/images/gallery-3.png",
@@ -25,6 +28,7 @@ const IMAGES = [
     span: "lg:col-span-4",
     aspect: "aspect-[4/5]",
     direction: "bottom" as const,
+    parallax: -15,
   },
   {
     src: "/images/gallery-4.png",
@@ -32,6 +36,7 @@ const IMAGES = [
     span: "lg:col-span-8",
     aspect: "aspect-[16/10]",
     direction: "top" as const,
+    parallax: 15,
   },
   {
     src: "/images/gallery-5.png",
@@ -39,6 +44,7 @@ const IMAGES = [
     span: "lg:col-span-12",
     aspect: "aspect-[21/9]",
     direction: "bottom" as const,
+    parallax: -25,
   },
 ];
 
@@ -85,15 +91,11 @@ export function Gallery() {
             </motion.div>
           </div>
           <div className="lg:col-span-8">
-            <motion.h2
-              initial={prefersReduced ? false : { opacity: 0, y: 30 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 0.1, ease }}
-              className="heading-l sweep-fade"
-            >
-              Moments from the studio — light, season, and a slow conversation
-              with the site.
-            </motion.h2>
+            <SweepHeading
+              as="h2"
+              className="heading-l text-foreground"
+              text="Moments from the studio — light, season, and a slow conversation with the site."
+            />
           </div>
         </div>
 
@@ -105,7 +107,7 @@ export function Gallery() {
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={visible ? { opacity: 1 } : {}}
               transition={{ duration: 0.6, delay: i * 0.05, ease }}
-              className={`img-zoom bg-muted ${img.span}`}
+              className={`bg-muted ${img.span}`}
             >
               <ImageReveal
                 src={img.src}
@@ -114,8 +116,9 @@ export function Gallery() {
                 delay={0.1 + i * 0.08}
                 duration={1.2}
                 scaleFrom={1.15}
+                hoverScale={1.05}
+                parallax={prefersReduced ? 0 : img.parallax}
                 className={img.aspect}
-                imgClassName="transition-transform duration-[1.6s] ease-out hover:scale-[1.05]"
               />
             </motion.figure>
           ))}

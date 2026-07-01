@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { SweepHeading } from "./sweep-heading";
 
 export function Philosophy() {
   const ref = useRef<HTMLDivElement>(null);
@@ -70,10 +71,11 @@ export function Philosophy() {
               />
               <p className="subheading-m text-secondary/60">Philosophy</p>
             </div>
-            <h2 className="heading-l sweep-fade-light leading-tight">
-              Green space is a fusion of functionality, aesthetics, and
-              sustainability.
-            </h2>
+            <SweepHeading
+              as="h2"
+              className="heading-l text-secondary leading-tight"
+              text="Green space is a fusion of functionality, aesthetics, and sustainability."
+            />
           </motion.div>
 
           <motion.div

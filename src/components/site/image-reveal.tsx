@@ -23,19 +23,28 @@ interface ImageRevealProps {
   scaleFrom?: number;
   overlay?: React.ReactNode;
   priority?: boolean;
+  /** Hover zoom amount (e.g. 1.06). Set to 1 to disable. */
+  hoverScale?: number;
+  /** Parallax speed — image moves opposite to scroll. 0 = disabled. */
+  parallax?: number;
 }
 
 /**
- * Image with a clip-path reveal + inner zoom.
+ * Image with clip-path reveal + inner zoom + hover + optional parallax.
  *
- * Architecture (fixes the jitter issue):
- *   <div wrapper>           — receives the clip-path reveal animation
- *     <motion.img>          — receives the inner scale-zoom animation
- *     {overlay}             — overlays render on top, never clipped
+ * Architecture (each transform on its own element to avoid conflicts):
+ *   <div wrapper className>           — relative overflow-hidden container, group
+ *     <motion.div parallax-layer>     — receives scroll-driven translateY (parallax)
+ *       <motion.div clip-layer>       — receives clip-path reveal
+ *         <motion.img>                — receives entrance scale + whileHover scale
+ *       </motion.div>
+ *     </motion.div>
+ *     {overlay}                       — overlays render on top, never clipped
  *   </div>
  *
- * Separating clip and scale onto different elements avoids the
- * compounding transform that caused visual stuttering.
+ * Why three layers? Framer Motion's `whileHover` and `animate` both write to
+ * `style.transform`. If parallax also writes there, they clobber each other.
+ * Separating them onto nested elements lets each transform compose cleanly.
  */
 export function ImageReveal({
   src,
@@ -48,8 +57,11 @@ export function ImageReveal({
   scaleFrom = 1.15,
   overlay,
   priority = false,
+  hoverScale = 1.06,
+  parallax = 0,
 }: ImageRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const prefersReduced = useReducedMotion();
 
@@ -68,32 +80,66 @@ export function ImageReveal({
     return () => obs.disconnect();
   }, [prefersReduced]);
 
+  // Parallax via scroll position — writes translateY to the parallax-layer
+  useEffect(() => {
+    if (prefersReduced || parallax === 0) return;
+    let rafId = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (!ref.current || !parallaxRef.current) return;
+        const rect = ref.current.getBoundingClientRect();
+        const viewportH = window.innerHeight;
+        // Progress: -1 when image below viewport, 0 when centered, +1 when above
+        const progress = (rect.top + rect.height / 2 - viewportH / 2) / viewportH;
+        const y = progress * parallax;
+        parallaxRef.current.style.transform = `translateY(${y}px)`;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(rafId);
+    };
+  }, [parallax, prefersReduced]);
+
   const show = prefersReduced ? true : visible;
   const clip = clipByDir[direction];
   const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
-    <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      {/* Clip-path reveal wrapper */}
-      <motion.div
-        className="absolute inset-0 will-change-[clip-path]"
-        initial={prefersReduced ? false : { clipPath: clip.from }}
-        animate={show ? { clipPath: clip.to } : {}}
-        transition={{ duration, delay, ease }}
-        style={{ clipPath: prefersReduced ? clip.to : undefined }}
+    <div ref={ref} className={`relative overflow-hidden group ${className}`}>
+      {/* Parallax layer — translateY only, set via JS */}
+      <div
+        ref={parallaxRef}
+        className="absolute inset-0"
+        style={parallax !== 0 && !prefersReduced ? { willChange: "transform" } : undefined}
       >
-        {/* Inner image with scale-zoom */}
-        <motion.img
-          src={src}
-          alt={alt}
-          loading={priority ? "eager" : "lazy"}
-          draggable={false}
-          initial={prefersReduced ? false : { scale: scaleFrom }}
-          animate={show ? { scale: 1 } : {}}
-          transition={{ duration: duration + 0.4, delay, ease }}
-          className={`h-full w-full object-cover will-change-transform ${imgClassName}`}
-        />
-      </motion.div>
+        {/* Clip-path reveal layer */}
+        <motion.div
+          className="absolute inset-0 will-change-[clip-path]"
+          initial={prefersReduced ? false : { clipPath: clip.from }}
+          animate={show ? { clipPath: clip.to } : {}}
+          transition={{ duration, delay, ease }}
+          style={{ clipPath: prefersReduced ? clip.to : undefined }}
+        >
+          {/* Inner image — entrance scale + whileHover scale (compose on same element) */}
+          <motion.img
+            src={src}
+            alt={alt}
+            loading={priority ? "eager" : "lazy"}
+            draggable={false}
+            initial={prefersReduced ? false : { scale: scaleFrom }}
+            animate={show ? { scale: 1 } : {}}
+            whileHover={prefersReduced || hoverScale === 1 ? undefined : { scale: hoverScale }}
+            transition={{
+              scale: { duration: duration + 0.4, delay, ease },
+            }}
+            className={`h-full w-full object-cover will-change-transform ${imgClassName}`}
+          />
+        </motion.div>
+      </div>
       {overlay}
     </div>
   );

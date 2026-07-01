@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ImageReveal } from "./image-reveal";
+import { SweepHeading } from "./sweep-heading";
 
 const ARGUMENTS = [
   {
@@ -10,24 +11,28 @@ const ARGUMENTS = [
       "A studio where horticulture meets architectural precision at every scale",
     image: "/images/studio-1.png",
     caption: "Planting composition",
+    parallax: -30,
   },
   {
     title:
       "Exterior landscapes shaped by light, season, and the rhythm of the site",
     image: "/images/studio-2.png",
     caption: "Garden in autumn light",
+    parallax: 30,
   },
   {
     title:
       "Interior landscapes that bring living greenery into the daily rhythm of a home",
     image: "/images/studio-3.png",
     caption: "Indoor greenery",
+    parallax: -30,
   },
   {
     title:
       "A practice rooted in Sarajevo, designed for the climate of the Balkans",
     image: "/images/studio-4.png",
     caption: "Native perennials",
+    parallax: 30,
   },
 ];
 
@@ -76,15 +81,11 @@ export function StudioIntro() {
             </motion.div>
           </div>
           <div className="lg:col-span-8">
-            <motion.h2
-              initial={prefersReduced ? false : { opacity: 0, y: 30 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 0.1, ease }}
-              className="heading-l sweep-fade"
-            >
-              A studio at the intersection of nature, architecture, and the
-              quiet rhythm of the seasons.
-            </motion.h2>
+            <SweepHeading
+              as="h2"
+              className="heading-l text-foreground"
+              text="A studio at the intersection of nature, architecture, and the quiet rhythm of the seasons."
+            />
             <motion.p
               initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               animate={visible ? { opacity: 1, y: 0 } : {}}
@@ -99,7 +100,7 @@ export function StudioIntro() {
           </div>
         </div>
 
-        {/* Argument grid — clean 2x2, no awkward stagger */}
+        {/* Argument grid — clean 2x2 with alternating parallax */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 lg:gap-x-12 lg:gap-y-24">
           {ARGUMENTS.map((arg, i) => (
             <motion.article
@@ -116,10 +117,11 @@ export function StudioIntro() {
                 delay={0.15 + i * 0.08}
                 duration={1.1}
                 scaleFrom={1.15}
-                className="aspect-[4/5] mb-6 bg-muted img-zoom"
-                imgClassName="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]"
+                hoverScale={1.06}
+                parallax={prefersReduced ? 0 : arg.parallax}
+                className="aspect-[4/5] mb-6 bg-muted"
                 overlay={
-                  <div className="absolute top-4 left-4 text-white/90 eyebrow mix-blend-difference">
+                  <div className="absolute top-4 left-4 text-white/90 eyebrow mix-blend-difference z-10">
                     0{i + 1}
                   </div>
                 }

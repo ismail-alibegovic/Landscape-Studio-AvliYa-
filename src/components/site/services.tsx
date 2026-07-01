@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ImageReveal } from "./image-reveal";
+import { SweepHeading } from "./sweep-heading";
 
 const SERVICES = [
   {
@@ -66,15 +67,11 @@ export function Services() {
             </motion.div>
           </div>
           <div className="lg:col-span-8">
-            <motion.h2
-              initial={prefersReduced ? false : { opacity: 0, y: 30 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 0.1, ease }}
-              className="heading-l sweep-fade"
-            >
-              Gardens, courtyards, and green interiors — designed for the life
-              that flows through them.
-            </motion.h2>
+            <SweepHeading
+              as="h2"
+              className="heading-l text-foreground"
+              text="Gardens, courtyards, and green interiors — designed for the life that flows through them."
+            />
           </div>
         </div>
 
@@ -93,8 +90,9 @@ export function Services() {
               delay={0.1}
               duration={1.2}
               scaleFrom={1.15}
-              className="aspect-[3/4] bg-muted img-zoom"
-              imgClassName="transition-transform duration-[1.4s] ease-out hover:scale-[1.05]"
+              hoverScale={1.06}
+              parallax={prefersReduced ? 0 : -20}
+              className="aspect-[3/4] bg-muted"
             />
           </motion.div>
           <motion.div
@@ -110,8 +108,9 @@ export function Services() {
               delay={0.2}
               duration={1.3}
               scaleFrom={1.15}
-              className="aspect-[3/4] lg:aspect-[16/11] bg-muted img-zoom"
-              imgClassName="transition-transform duration-[1.4s] ease-out hover:scale-[1.05]"
+              hoverScale={1.06}
+              parallax={prefersReduced ? 0 : 20}
+              className="aspect-[3/4] lg:aspect-[16/11] bg-muted"
             />
           </motion.div>
         </div>

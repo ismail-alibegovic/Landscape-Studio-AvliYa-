@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { SweepHeading } from "./sweep-heading";
 
 const STEPS = [
   {
@@ -92,14 +93,11 @@ export function ProcessTimeline() {
             </motion.div>
           </div>
           <div className="lg:col-span-8">
-            <motion.h2
-              initial={prefersReduced ? false : { opacity: 0, y: 30 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 0.1, ease }}
-              className="heading-l sweep-fade"
-            >
-              A living environment that is composed step by step.
-            </motion.h2>
+            <SweepHeading
+              as="h2"
+              className="heading-l text-foreground"
+              text="A living environment that is composed step by step."
+            />
           </div>
         </div>
 

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowRight, Check } from "lucide-react";
+import { SweepHeading } from "./sweep-heading";
 
 export function ContactForm() {
   const ref = useRef<HTMLDivElement>(null);
@@ -52,9 +53,11 @@ export function ContactForm() {
               />
               <p className="subheading-m text-muted-foreground">Contact</p>
             </div>
-            <h2 className="heading-l sweep-fade leading-tight">
-              Tell us about your site.
-            </h2>
+            <SweepHeading
+              as="h2"
+              className="heading-l text-foreground leading-tight"
+              text="Tell us about your site."
+            />
             <p className="mt-8 text-base lg:text-lg text-muted-foreground leading-relaxed max-w-md">
               Share the location, the size, and a few words about how you live
               in the space. We reply to every enquiry within two working days.

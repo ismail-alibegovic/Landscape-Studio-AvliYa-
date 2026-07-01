@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ImageReveal } from "./image-reveal";
+import { SweepHeading } from "./sweep-heading";
 
 const PROJECTS = [
   {
@@ -108,15 +109,11 @@ export function Projects() {
             </motion.div>
           </div>
           <div className="lg:col-span-8">
-            <motion.h2
-              initial={prefersReduced ? false : { opacity: 0, y: 30 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 0.1, ease }}
-              className="heading-l sweep-fade"
-            >
-              A selection of gardens, courtyards, and green interiors across
-              Bosnia &amp; Herzegovina.
-            </motion.h2>
+            <SweepHeading
+              as="h2"
+              className="heading-l text-foreground"
+              text="A selection of gardens, courtyards, and green interiors across Bosnia & Herzegovina."
+            />
           </div>
         </div>
       </div>
@@ -139,10 +136,10 @@ export function Projects() {
                 delay={i * 0.04}
                 duration={1}
                 scaleFrom={1.12}
-                className="aspect-[4/5] mb-6 bg-muted img-zoom"
-                imgClassName="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]"
+                hoverScale={1.06}
+                className="aspect-[4/5] mb-6 bg-muted"
                 overlay={
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
                     <span className="eyebrow text-white/95 bg-black/35 backdrop-blur-sm px-3 py-1.5 rounded-full">
                       {p.type}
                     </span>

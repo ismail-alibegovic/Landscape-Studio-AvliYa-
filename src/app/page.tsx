@@ -11,10 +11,12 @@ import { Gallery } from "@/components/site/gallery";
 import { ContactForm } from "@/components/site/contact-form";
 import { Footer } from "@/components/site/footer";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
+import { ScrollProgress } from "@/components/site/scroll-progress";
 
 export default function Home() {
   return (
     <main className="bg-background text-foreground min-h-screen flex flex-col">
+      <ScrollProgress />
       <Header />
       <Hero />
       <StudioIntro />
