@@ -1,0 +1,50 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+
+export function Quote() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      ([e]) => e.isIntersecting && setVisible(true),
+      { threshold: 0.3 }
+    );
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={ref}
+      className="py-24 lg:py-36 bg-[#ede3d8] border-y border-border/50"
+    >
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-10 text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={visible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="font-serif font-light text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-tight"
+        >
+          <span className="text-muted-foreground/40">&ldquo;</span>A garden is
+          never finished — it is a slow conversation between
+          <span className="italic"> architecture</span>,
+          <span className="italic"> light</span>, and the
+          <span className="italic"> seasons</span>.<span className="text-muted-foreground/40">&rdquo;</span>
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={visible ? { opacity: 1 } : {}}
+          transition={{ duration: 1, delay: 0.4 }}
+          className="mt-12 flex items-center justify-center gap-4"
+        >
+          <span className="w-12 h-px bg-foreground/40" />
+          <p className="eyebrow text-muted-foreground">Avliya Landscape Studio</p>
+          <span className="w-12 h-px bg-foreground/40" />
+        </motion.div>
+      </div>
+    </section>
+  );
+}

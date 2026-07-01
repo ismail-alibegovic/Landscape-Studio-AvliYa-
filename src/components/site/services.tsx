@@ -1,0 +1,152 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+
+const SERVICES = [
+  {
+    title: "Spacious floor-to-ceiling planting",
+    description:
+      "Layered compositions of trees, shrubs, and perennials that frame views and create depth from every window.",
+  },
+  {
+    title: "Ceiling heights of mature woody species",
+    description:
+      "Hornbeam, amelanchier, and parrotia trained as living architecture — structure that holds the garden through every season.",
+  },
+  {
+    title: "Enchanting perennial & grass borders",
+    description:
+      "Long-season borders of salvia, nepeta, calamagrostis, and miscanthus — composed for movement, light, and pollinators.",
+  },
+];
+
+export function Services() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      ([e]) => e.isIntersecting && setVisible(true),
+      { threshold: 0.1 }
+    );
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <section id="services" ref={ref} className="py-24 lg:py-36 bg-background">
+      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+        {/* Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 lg:mb-24">
+          <div className="lg:col-span-4">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={visible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8 }}
+              className="subheading-m text-muted-foreground"
+            >
+              Interior &amp; Exterior
+            </motion.p>
+          </div>
+          <div className="lg:col-span-8">
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              animate={visible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1, delay: 0.1 }}
+              className="heading-l sweep-fade"
+            >
+              Gardens, courtyards, and green interiors — designed for the life
+              that flows through them.
+            </motion.h2>
+          </div>
+        </div>
+
+        {/* Two image section */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-20 lg:mb-28">
+          <motion.figure
+            initial={{ opacity: 0, y: 40 }}
+            animate={visible ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 img-zoom aspect-[3/4] bg-muted"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=80"
+              alt="Mature woody species in a designed garden"
+              className="h-full w-full object-cover"
+            />
+          </motion.figure>
+          <motion.figure
+            initial={{ opacity: 0, y: 40 }}
+            animate={visible ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 img-zoom aspect-[3/4] lg:aspect-auto lg:h-full bg-muted"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=80"
+              alt="Perennial border in summer"
+              className="h-full w-full object-cover"
+            />
+          </motion.figure>
+        </div>
+
+        {/* Services list */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          {SERVICES.map((s, i) => (
+            <motion.article
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              animate={visible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.4 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="group border-t border-border pt-6"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <span className="eyebrow text-muted-foreground/60">0{i + 1}</span>
+                <ArrowUpRight
+                  className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors"
+                  strokeWidth={1.3}
+                />
+              </div>
+              <h3 className="heading-s text-foreground mb-3 leading-snug">{s.title}</h3>
+              <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">
+                {s.description}
+              </p>
+            </motion.article>
+          ))}
+        </div>
+
+        {/* Service tags */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={visible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="mt-20 lg:mt-28 pt-12 border-t border-border"
+        >
+          <p className="eyebrow text-muted-foreground/60 mb-6">Capabilities</p>
+          <div className="flex flex-wrap gap-3 lg:gap-4">
+            {[
+              "Exterior landscape design",
+              "Interior green design",
+              "Horticulture & planting",
+              "Courtyards & terraces",
+              "Living walls",
+              "Lighting design",
+              "Irrigation systems",
+              "Seasonal maintenance",
+              "Native plant communities",
+              "Garden architecture",
+            ].map((tag) => (
+              <span
+                key={tag}
+                className="px-4 py-2 border border-border rounded-full text-sm text-foreground hover:bg-foreground hover:text-background transition-colors cursor-default"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
