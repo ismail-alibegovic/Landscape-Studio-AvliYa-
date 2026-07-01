@@ -60,19 +60,20 @@ export function ProcessTimeline() {
   }, []);
 
   return (
-    <section id="process" ref={ref} className="py-24 lg:py-36 bg-background">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+    <section id="process" ref={ref} className="py-24 lg:py-36 bg-paper-texture relative">
+      <div className="mx-auto max-w-[1600px] px-6 lg:px-10 relative">
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-20 lg:mb-28">
           <div className="lg:col-span-4">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={visible ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8 }}
-              className="subheading-m text-muted-foreground"
+              className="flex items-center gap-3"
             >
-              Our Process
-            </motion.p>
+              <span className="w-8 h-px bg-foreground/40" />
+              <p className="subheading-m text-muted-foreground">Our Process</p>
+            </motion.div>
           </div>
           <div className="lg:col-span-8">
             <motion.h2
@@ -105,12 +106,24 @@ export function ProcessTimeline() {
               className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12"
             >
               {/* Node */}
-              <div className="absolute -left-12 lg:-left-16 top-1 flex items-center justify-center">
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={visible ? { scale: 1 } : {}}
+                transition={{ duration: 0.5, delay: 0.3 + i * 0.1, type: "spring", stiffness: 200 }}
+                className="absolute -left-12 lg:-left-16 top-1 flex items-center justify-center"
+              >
                 <span className="w-3 h-3 rounded-full bg-foreground ring-4 ring-background" />
-              </div>
+              </motion.span>
 
               <div className="lg:col-span-3">
-                <p className="eyebrow text-muted-foreground/60 mb-2">{step.period}</p>
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={visible ? { opacity: 1 } : {}}
+                  transition={{ duration: 0.6, delay: 0.4 + i * 0.1 }}
+                  className="eyebrow text-muted-foreground/60 mb-2"
+                >
+                  {step.period}
+                </motion.p>
                 <p className="font-serif text-5xl lg:text-7xl text-foreground/15 tabular-nums leading-none">
                   {step.no}
                 </p>

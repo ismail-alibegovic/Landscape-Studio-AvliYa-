@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { ImageReveal } from "./image-reveal";
 
 const SERVICES = [
   {
@@ -36,19 +37,20 @@ export function Services() {
   }, []);
 
   return (
-    <section id="services" ref={ref} className="py-24 lg:py-36 bg-background">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+    <section id="services" ref={ref} className="py-24 lg:py-36 bg-paper-texture relative">
+      <div className="mx-auto max-w-[1600px] px-6 lg:px-10 relative">
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 lg:mb-24">
           <div className="lg:col-span-4">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={visible ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8 }}
-              className="subheading-m text-muted-foreground"
+              className="flex items-center gap-3"
             >
-              Interior &amp; Exterior
-            </motion.p>
+              <span className="w-8 h-px bg-foreground/40" />
+              <p className="subheading-m text-muted-foreground">Interior &amp; Exterior</p>
+            </motion.div>
           </div>
           <div className="lg:col-span-8">
             <motion.h2
@@ -63,32 +65,42 @@ export function Services() {
           </div>
         </div>
 
-        {/* Two image section */}
+        {/* Two image section — asymmetric with directional reveals */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-20 lg:mb-28">
-          <motion.figure
-            initial={{ opacity: 0, y: 40 }}
-            animate={visible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 img-zoom aspect-[3/4] bg-muted"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={visible ? { opacity: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="lg:col-span-5"
           >
-            <img
+            <ImageReveal
               src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=80"
               alt="Mature woody species in a designed garden"
-              className="h-full w-full object-cover"
+              direction="left"
+              delay={0.1}
+              duration={1.3}
+              scaleFrom={1.2}
+              className="aspect-[3/4] bg-muted img-zoom"
+              imgClassName="transition-transform duration-[1.4s] hover:scale-[1.05]"
             />
-          </motion.figure>
-          <motion.figure
-            initial={{ opacity: 0, y: 40 }}
-            animate={visible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 img-zoom aspect-[3/4] lg:aspect-auto lg:h-full bg-muted"
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={visible ? { opacity: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.35 }}
+            className="lg:col-span-7"
           >
-            <img
+            <ImageReveal
               src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=80"
               alt="Perennial border in summer"
-              className="h-full w-full object-cover"
+              direction="right"
+              delay={0.2}
+              duration={1.4}
+              scaleFrom={1.18}
+              className="aspect-[3/4] lg:aspect-[16/11] bg-muted img-zoom"
+              imgClassName="transition-transform duration-[1.4s] hover:scale-[1.05]"
             />
-          </motion.figure>
+          </motion.div>
         </div>
 
         {/* Services list */}
@@ -98,7 +110,7 @@ export function Services() {
               key={i}
               initial={{ opacity: 0, y: 30 }}
               animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.4 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.8, delay: 0.4 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
               className="group border-t border-border pt-6"
             >
               <div className="flex items-start justify-between mb-4">

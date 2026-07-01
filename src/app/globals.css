@@ -248,10 +248,63 @@
   overflow: hidden;
 }
 .img-zoom img {
-  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .img-zoom:hover img {
-  transform: scale(1.04);
+  transform: scale(1.06);
+}
+
+/* Mediterranean stone texture for cream/light sections
+   subtle, warm, layered — evokes travertine / old plaster */
+.bg-stone-texture {
+  background-color: #f4ebe4;
+  background-image:
+    /* warm vignette */
+    radial-gradient(ellipse at 20% 10%, rgba(168, 148, 134, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(113, 88, 82, 0.06) 0%, transparent 55%),
+    /* large soft mottling like travertine */
+    radial-gradient(circle at 30% 40%, rgba(220, 212, 205, 0.45) 0%, transparent 28%),
+    radial-gradient(circle at 70% 30%, rgba(237, 227, 216, 0.5) 0%, transparent 32%),
+    radial-gradient(circle at 50% 75%, rgba(220, 212, 205, 0.35) 0%, transparent 30%),
+    radial-gradient(circle at 15% 80%, rgba(237, 227, 216, 0.4) 0%, transparent 25%),
+    radial-gradient(circle at 90% 50%, rgba(220, 212, 205, 0.3) 0%, transparent 28%),
+    /* fine grain via SVG noise */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.44 0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, auto, auto, auto, auto, 400px 400px;
+}
+
+/* Slightly warmer paper variant — old parchment */
+.bg-paper-texture {
+  background-color: #efe5d8;
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(168, 148, 134, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(140, 110, 90, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 50%, rgba(220, 200, 175, 0.3) 0%, transparent 30%),
+    radial-gradient(circle at 75% 25%, rgba(237, 227, 216, 0.4) 0%, transparent 28%),
+    /* faint fiber lines for paper */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(113, 88, 82, 0.015) 2px,
+      rgba(113, 88, 82, 0.015) 3px
+    ),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, auto, auto, 300px 300px;
+}
+
+/* Subtle grain overlay for any element */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  mix-blend-mode: overlay;
 }
 
 /* Fade-in on scroll utility */
@@ -274,16 +327,121 @@
   animation: marquee 40s linear infinite;
 }
 
-/* Subtle grain overlay for hero */
-.grain-overlay {
+/* Slow Ken Burns drift for hero background */
+@keyframes ken-burns {
+  0% { transform: scale(1.05) translate(0, 0); }
+  50% { transform: scale(1.15) translate(-1.5%, -1%); }
+  100% { transform: scale(1.05) translate(0, 0); }
+}
+.ken-burns {
+  animation: ken-burns 24s ease-in-out infinite;
+}
+
+/* Slow vertical drift for dark-section bg images */
+@keyframes drift-slow {
+  0%, 100% { transform: scale(1.08) translate(0, 0); }
+  50% { transform: scale(1.12) translate(0, -1.5%); }
+}
+.drift-slow {
+  animation: drift-slow 30s ease-in-out infinite;
+}
+
+/* Clip-path reveal — image slides in from left */
+@keyframes reveal-left {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes reveal-right {
+  0% { clip-path: inset(0 0 0 100%); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes reveal-top {
+  0% { clip-path: inset(0 0 100% 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes reveal-bottom {
+  0% { clip-path: inset(100% 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/* Image inner scale — image zooms from 1.15 to 1 as it reveals */
+@keyframes inner-scale {
+  0% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* Refined form — Italian garden elegance */
+.avliya-input-wrap {
   position: relative;
 }
-.grain-overlay::after {
+.avliya-input-wrap input,
+.avliya-input-wrap textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(113, 88, 82, 0.28);
+  padding: 1.75rem 0 0.65rem 0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.4s ease;
+  border-radius: 0;
+}
+.avliya-input-wrap input::placeholder,
+.avliya-input-wrap textarea::placeholder {
+  color: transparent;
+}
+.avliya-input-wrap label {
+  position: absolute;
+  left: 0;
+  top: 1.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.avliya-input-wrap input:focus + label,
+.avliya-input-wrap input:not(:placeholder-shown) + label,
+.avliya-input-wrap textarea:focus + label,
+.avliya-input-wrap textarea:not(:placeholder-shown) + label {
+  top: 0;
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  color: var(--foreground);
+}
+.avliya-input-wrap input:focus,
+.avliya-input-wrap textarea:focus {
+  border-bottom-color: var(--foreground);
+}
+.avliya-input-wrap::after {
   content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity: 0.08;
-  mix-blend-mode: overlay;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--foreground);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.avliya-input-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(113, 88, 82, 0.85);
+  color: #f4ebe4;
+}
+
+/* Decorative leaf separator */
+.leaf-divider {
+  display: inline-block;
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, transparent, currentColor, transparent);
 }

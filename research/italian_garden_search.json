@@ -1,0 +1,67 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "beautiful Italian Renaissance formal garden with cypress trees stone statues and gravel paths"
+✅ Got 8 images
+{
+  "success": true,
+  "query": "beautiful Italian Renaissance formal garden with cypress trees stone statues and gravel paths",
+  "count": 8,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/7004537d2a48.jpg",
+      "caption": "",
+      "source": "Char Across The World",
+      "original_width": "768px",
+      "original_height": "1024px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/2fbec1b03085.jpg",
+      "caption": "",
+      "source": "buckinghamshire landscape gardeners",
+      "original_width": "827px",
+      "original_height": "1181px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/b6f0a1257c34.jpg",
+      "caption": "",
+      "source": "Nat's Garden",
+      "original_width": "768px",
+      "original_height": "1024px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/a91a601eb009.jpg",
+      "caption": "",
+      "source": "Char Across The World",
+      "original_width": "768px",
+      "original_height": "1024px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/738bda417f84.jpg",
+      "caption": "",
+      "source": "Char Across The World",
+      "original_width": "768px",
+      "original_height": "1024px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/93060afb36da.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "975px",
+      "original_height": "1390px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/86543e96d758.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "866px",
+      "original_height": "1390px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/8e808d334e5c.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    }
+  ]
+}

@@ -2,11 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 export function ContactForm() {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,8 +25,8 @@ export function ContactForm() {
   };
 
   return (
-    <section id="contact" ref={ref} className="py-24 lg:py-36 bg-background">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+    <section id="contact" ref={ref} className="py-24 lg:py-36 bg-paper-texture relative">
+      <div className="mx-auto max-w-[1600px] px-6 lg:px-10 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left: heading + sales info */}
           <motion.div
@@ -38,7 +35,10 @@ export function ContactForm() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <p className="subheading-m text-muted-foreground mb-8">Contact</p>
+            <div className="flex items-center gap-3 mb-8">
+              <span className="w-8 h-px bg-foreground/40" />
+              <p className="subheading-m text-muted-foreground">Contact</p>
+            </div>
             <h2 className="heading-l sweep-fade leading-tight">
               Tell us about your site.
             </h2>
@@ -108,10 +108,23 @@ export function ContactForm() {
             className="lg:col-span-6 lg:col-start-7"
           >
             {submitted ? (
-              <div className="border border-border p-10 lg:p-14 rounded-sm bg-card flex flex-col justify-center min-h-[500px]">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="relative border border-border p-10 lg:p-14 bg-stone-texture overflow-hidden flex flex-col justify-center min-h-[560px]"
+              >
+                <motion.div
+                  initial={{ scale: 0, rotate: -45 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ duration: 0.7, delay: 0.2, type: "spring", stiffness: 180 }}
+                  className="w-16 h-16 rounded-full bg-foreground text-background flex items-center justify-center mb-8"
+                >
+                  <Check className="w-7 h-7" strokeWidth={1.5} />
+                </motion.div>
                 <p className="eyebrow text-muted-foreground/60 mb-4">Message sent</p>
                 <h3 className="heading-m text-foreground mb-4">Thank you.</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-muted-foreground leading-relaxed max-w-md">
                   Your enquiry has reached the studio. We will be in touch within
                   two working days to schedule a first conversation.
                 </p>
@@ -121,82 +134,44 @@ export function ContactForm() {
                 >
                   Send another message
                 </button>
-              </div>
+              </motion.div>
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="border border-border p-8 lg:p-12 rounded-sm bg-card space-y-8"
+                className="relative border border-border p-8 lg:p-12 bg-stone-texture space-y-10"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label htmlFor="name" className="eyebrow text-muted-foreground">
-                      Name *
-                    </label>
-                    <Input
-                      id="name"
-                      required
-                      className="border-0 border-b border-border rounded-none px-0 h-10 bg-transparent focus-visible:ring-0 focus-visible:border-foreground"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="eyebrow text-muted-foreground">
-                      Email *
-                    </label>
-                    <Input
-                      id="email"
-                      type="email"
-                      required
-                      className="border-0 border-b border-border rounded-none px-0 h-10 bg-transparent focus-visible:ring-0 focus-visible:border-foreground"
-                      placeholder="you@example.com"
-                    />
-                  </div>
+                {/* Decorative corner marks — Italian garden geometry */}
+                <span className="absolute top-3 left-3 w-3 h-3 border-t border-l border-foreground/30" />
+                <span className="absolute top-3 right-3 w-3 h-3 border-t border-r border-foreground/30" />
+                <span className="absolute bottom-3 left-3 w-3 h-3 border-b border-l border-foreground/30" />
+                <span className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-foreground/30" />
+
+                <div className="text-center pb-2 border-b border-border/60">
+                  <p className="font-serif text-2xl lg:text-3xl text-foreground">Enquiry</p>
+                  <p className="eyebrow text-muted-foreground/60 mt-2">Avliya Landscape Studio</p>
                 </div>
 
-                <div className="space-y-2">
-                  <label htmlFor="phone" className="eyebrow text-muted-foreground">
-                    Phone
-                  </label>
-                  <Input
-                    id="phone"
-                    className="border-0 border-b border-border rounded-none px-0 h-10 bg-transparent focus-visible:ring-0 focus-visible:border-foreground"
-                    placeholder="+387 ..."
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                  <FloatingInput id="name" label="Name *" />
+                  <FloatingInput id="email" label="Email *" type="email" />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label htmlFor="location" className="eyebrow text-muted-foreground">
-                      Site location
-                    </label>
-                    <Input
-                      id="location"
-                      className="border-0 border-b border-border rounded-none px-0 h-10 bg-transparent focus-visible:ring-0 focus-visible:border-foreground"
-                      placeholder="Sarajevo, Mostar, ..."
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="size" className="eyebrow text-muted-foreground">
-                      Approx. size (m²)
-                    </label>
-                    <Input
-                      id="size"
-                      className="border-0 border-b border-border rounded-none px-0 h-10 bg-transparent focus-visible:ring-0 focus-visible:border-foreground"
-                      placeholder="e.g. 120"
-                    />
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                  <FloatingInput id="phone" label="Phone" />
+                  <FloatingInput id="location" label="Site location" placeholder="Sarajevo, Mostar…" />
                 </div>
 
-                <div className="space-y-2">
-                  <label htmlFor="message" className="eyebrow text-muted-foreground">
-                    Message
-                  </label>
-                  <Textarea
+                <FloatingInput id="size" label="Approx. size (m²)" placeholder="e.g. 120" />
+
+                <div className="avliya-input-wrap">
+                  <textarea
                     id="message"
                     rows={4}
-                    className="border-0 border-b border-border rounded-none px-0 py-2 bg-transparent focus-visible:ring-0 focus-visible:border-foreground resize-none"
-                    placeholder="Hello! I'm interested in a landscape design for my garden and would appreciate more information."
+                    placeholder=" "
+                    className="resize-none"
+                    defaultValue="Hello! I'm interested in a landscape design for my garden and would appreciate more information."
                   />
+                  <label htmlFor="message">Message</label>
                 </div>
 
                 <div className="flex items-start gap-3 pt-2">
@@ -207,21 +182,43 @@ export function ContactForm() {
                   </label>
                 </div>
 
-                <Button
+                <motion.button
                   type="submit"
-                  className="group w-full sm:w-auto px-10 py-6 rounded-full bg-foreground text-background hover:bg-primary transition-colors text-sm font-medium tracking-wide uppercase"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group w-full sm:w-auto px-12 py-5 rounded-full bg-foreground text-background hover:bg-primary transition-colors text-sm font-medium tracking-wide uppercase flex items-center justify-center gap-3"
                 >
-                  Send
+                  <span>Send</span>
                   <ArrowRight
-                    className="ml-3 w-4 h-4 group-hover:translate-x-1 transition-transform"
+                    className="w-4 h-4 group-hover:translate-x-1 transition-transform"
                     strokeWidth={1.5}
                   />
-                </Button>
+                </motion.button>
               </form>
             )}
           </motion.div>
         </div>
       </div>
     </section>
+  );
+}
+
+/* Floating-label input — underlined, Italian garden elegance */
+function FloatingInput({
+  id,
+  label,
+  type = "text",
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  type?: string;
+  placeholder?: string;
+}) {
+  return (
+    <div className="avliya-input-wrap">
+      <input id={id} type={type} placeholder={placeholder || " "} />
+      <label htmlFor={id}>{label}</label>
+    </div>
   );
 }

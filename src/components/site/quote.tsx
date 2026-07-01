@@ -19,13 +19,20 @@ export function Quote() {
   return (
     <section
       ref={ref}
-      className="py-24 lg:py-36 bg-[#ede3d8] border-y border-border/50"
+      className="py-28 lg:py-44 bg-stone-texture border-y border-border/40 relative"
     >
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10 text-center">
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-10 text-center relative">
+        <motion.div
+          initial={{ scaleY: 0 }}
+          animate={visible ? { scaleY: 1 } : {}}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="leaf-divider text-foreground/50 mx-auto mb-10 origin-top"
+        />
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="font-serif font-light text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-tight"
         >
           <span className="text-muted-foreground/40">&ldquo;</span>A garden is
@@ -34,16 +41,24 @@ export function Quote() {
           <span className="italic"> light</span>, and the
           <span className="italic"> seasons</span>.<span className="text-muted-foreground/40">&rdquo;</span>
         </motion.p>
+
         <motion.div
           initial={{ opacity: 0 }}
           animate={visible ? { opacity: 1 } : {}}
-          transition={{ duration: 1, delay: 0.4 }}
+          transition={{ duration: 1, delay: 0.5 }}
           className="mt-12 flex items-center justify-center gap-4"
         >
           <span className="w-12 h-px bg-foreground/40" />
           <p className="eyebrow text-muted-foreground">Avliya Landscape Studio</p>
           <span className="w-12 h-px bg-foreground/40" />
         </motion.div>
+
+        <motion.div
+          initial={{ scaleY: 0 }}
+          animate={visible ? { scaleY: 1 } : {}}
+          transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="leaf-divider text-foreground/50 mx-auto mt-10 origin-bottom"
+        />
       </div>
     </section>
   );

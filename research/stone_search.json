@@ -1,0 +1,46 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "Mediterranean travertine stone wall texture seamless warm beige"
+✅ Got 5 images
+{
+  "success": true,
+  "query": "Mediterranean travertine stone wall texture seamless warm beige",
+  "count": 5,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/a5456d87a541.png",
+      "caption": "",
+      "source": "Lawhat",
+      "original_width": "1000px",
+      "original_height": "1250px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/0679ecedcda2.webp",
+      "caption": "",
+      "source": "Tile & Mosaic Depot",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/c7f7d5863bc8.jpg",
+      "caption": "",
+      "source": "Verona Stone",
+      "original_width": "2002px",
+      "original_height": "2150px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/c04ec7b95449.jpg",
+      "caption": "",
+      "source": "Rocks in Stock",
+      "original_width": "2843px",
+      "original_height": "3801px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/572be49baaac.jpg",
+      "caption": "",
+      "source": "Dreamstime.com",
+      "original_width": "1600px",
+      "original_height": "1130px"
+    }
+  ]
+}
