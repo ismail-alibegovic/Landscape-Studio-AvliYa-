@@ -4,8 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const HERO_IMG =
-  "https://sfile.chatglm.cn/images-ppt/86543e96d758.jpg"; // Cypress-lined road to farmhouse — Italian/Mediterranean garden
+const HERO_IMG = "/images/hero.png"; // AI-generated Italian cypress garden
 
 export function Hero() {
   const [mounted, setMounted] = useState(false);

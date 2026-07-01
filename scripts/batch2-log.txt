@@ -1,0 +1,12 @@
+Generating 5 gallery images...
+▶ gallery-1.png [1344x768]
+✓ gallery-1.png (189 KB, 26.5s)
+▶ gallery-2.png [768x1344]
+✓ gallery-2.png (177 KB, 28.1s)
+▶ gallery-3.png [768x1344]
+✓ gallery-3.png (155 KB, 27.7s)
+▶ gallery-4.png [1344x768]
+✓ gallery-4.png (218 KB, 28.4s)
+▶ gallery-5.png [1440x768]
+✓ gallery-5.png (208 KB, 30.8s)
+Gallery batch done.

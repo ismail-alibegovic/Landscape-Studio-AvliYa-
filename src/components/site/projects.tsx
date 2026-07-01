@@ -11,8 +11,7 @@ const PROJECTS = [
     location: "Sarajevo, BA",
     year: "2024",
     type: "Exterior",
-    image:
-      "https://sfile.chatglm.cn/images-ppt/2fbec1b03085.jpg",
+    image: "/images/project-1.png",
     description:
       "A sheltered courtyard for a restored townhouse — limestone, hornbeam, and a fountain that marks the hours.",
   },
@@ -21,8 +20,7 @@ const PROJECTS = [
     location: "Sarajevo, BA",
     year: "2024",
     type: "Exterior",
-    image:
-      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/project-2.png",
     description:
       "A long terrace planted with ornamental grasses that move with the river wind and hold their form through winter.",
   },
@@ -31,8 +29,7 @@ const PROJECTS = [
     location: "Sarajevo, BA",
     year: "2023",
     type: "Interior",
-    image:
-      "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/project-3.png",
     description:
       "A double-height living wall composed of ferns, pothos, and philodendrons — a small forest inside the home.",
   },
@@ -41,8 +38,7 @@ const PROJECTS = [
     location: "Bjelašnica, BA",
     year: "2023",
     type: "Exterior",
-    image:
-      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/project-4.png",
     description:
       "A mountain garden of native shrubs, stone, and perennials — designed to disappear under snow and return each spring.",
   },
@@ -51,8 +47,7 @@ const PROJECTS = [
     location: "Mostar, BA",
     year: "2022",
     type: "Exterior",
-    image:
-      "https://sfile.chatglm.cn/images-ppt/93060afb36da.jpg",
+    image: "/images/project-5.png",
     description:
       "A gravel allée of Italian cypress underplanted with lavender and santolina — Mediterranean form against Herzegovinian stone.",
   },
@@ -61,8 +56,7 @@ const PROJECTS = [
     location: "Ilidža, BA",
     year: "2022",
     type: "Exterior",
-    image:
-      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/project-6.png",
     description:
       "A walk of climbing roses and wisteria under a steel pergola, underplanted with salvia and catmint.",
   },

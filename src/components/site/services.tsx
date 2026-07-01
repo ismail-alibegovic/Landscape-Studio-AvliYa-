@@ -74,7 +74,7 @@ export function Services() {
             className="lg:col-span-5"
           >
             <ImageReveal
-              src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=80"
+              src="/images/service-1.png"
               alt="Mature woody species in a designed garden"
               direction="left"
               delay={0.1}
@@ -91,7 +91,7 @@ export function Services() {
             className="lg:col-span-7"
           >
             <ImageReveal
-              src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=80"
+              src="/images/service-2.png"
               alt="Perennial border in summer"
               direction="right"
               delay={0.2}

@@ -8,32 +8,28 @@ const ARGUMENTS = [
   {
     title:
       "A studio where horticulture meets architectural precision at every scale",
-    image:
-      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/studio-1.png",
     caption: "Planting composition",
     direction: "bottom" as const,
   },
   {
     title:
       "Exterior landscapes shaped by light, season, and the rhythm of the site",
-    image:
-      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/studio-2.png",
     caption: "Garden in autumn light",
     direction: "bottom" as const,
   },
   {
     title:
       "Interior landscapes that bring living greenery into the daily rhythm of a home",
-    image:
-      "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/studio-3.png",
     caption: "Indoor greenery",
     direction: "bottom" as const,
   },
   {
     title:
       "A practice rooted in Sarajevo, designed for the climate of the Balkans",
-    image:
-      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/studio-4.png",
     caption: "Native perennials",
     direction: "bottom" as const,
   },

@@ -35,7 +35,7 @@ export function Booking() {
         className="absolute -inset-[15%]"
       >
         <img
-          src="https://sfile.chatglm.cn/images-ppt/86543e96d758.jpg"
+          src="/images/booking-bg.png"
           alt=""
           className="h-full w-full object-cover drift-slow"
         />

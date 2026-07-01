@@ -1,0 +1,18 @@
+
+=== Avliya image generation ===
+Output dir: /home/z/my-project/public/images
+Total jobs: 20
+
+↻ skip (exists): hero.png
+↻ skip (exists): philosophy-bg.png
+↻ skip (exists): booking-bg.png
+↻ skip (exists): studio-1.png
+↻ skip (exists): studio-2.png
+↻ skip (exists): studio-3.png
+↻ skip (exists): studio-4.png
+↻ skip (exists): project-1.png
+↻ skip (exists): project-2.png
+↻ skip (exists): project-3.png
+↻ skip (exists): project-4.png
+↻ skip (exists): project-5.png
+▶ generating: project-6.png  [768x1344]

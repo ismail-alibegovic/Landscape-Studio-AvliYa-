@@ -35,7 +35,7 @@ export function Philosophy() {
         className="absolute -inset-[12%]"
       >
         <img
-          src="https://sfile.chatglm.cn/images-ppt/738bda417f84.jpg"
+          src="/images/philosophy-bg.png"
           alt="Italian formal garden with cypress and symmetrical hedges"
           className="h-full w-full object-cover drift-slow"
         />

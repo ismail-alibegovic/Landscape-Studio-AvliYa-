@@ -1,0 +1,8 @@
+Generating 3 images (batch 1)...
+▶ project-6.png [768x1344]
+✓ project-6.png (219 KB, 25.6s)
+▶ service-1.png [768x1344]
+✓ service-1.png (191 KB, 28.1s)
+▶ service-2.png [1344x768]
+✓ service-2.png (224 KB, 26.6s)
+Batch 1 done.

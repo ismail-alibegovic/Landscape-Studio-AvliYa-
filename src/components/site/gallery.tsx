@@ -6,36 +6,36 @@ import { ImageReveal } from "./image-reveal";
 
 const IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1800&q=80",
+    src: "/images/gallery-1.png",
     alt: "Stone path through perennial garden",
     span: "lg:col-span-7",
     aspect: "aspect-[16/11]",
     direction: "left" as const,
   },
   {
-    src: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/gallery-2.png",
     alt: "Indoor green wall",
     span: "lg:col-span-5",
     aspect: "aspect-[4/5] lg:aspect-auto lg:h-full",
     direction: "right" as const,
   },
   {
-    src: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1400&q=80",
+    src: "/images/gallery-3.png",
     alt: "Garden in autumn light",
     span: "lg:col-span-4",
     aspect: "aspect-[4/5]",
     direction: "bottom" as const,
   },
   {
-    src: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=80",
+    src: "/images/gallery-4.png",
     alt: "Designed planting composition",
     span: "lg:col-span-8",
     aspect: "aspect-[16/10]",
     direction: "top" as const,
   },
   {
-    src: "https://sfile.chatglm.cn/images-ppt/7004537d2a48.jpg",
-    alt: "Italian garden — stone staircase with cypress",
+    src: "/images/gallery-5.png",
+    alt: "Italian garden — cypress allée with parterre hedges",
     span: "lg:col-span-12",
     aspect: "aspect-[21/9]",
     direction: "bottom" as const,
