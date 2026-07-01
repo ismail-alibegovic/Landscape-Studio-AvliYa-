@@ -327,10 +327,10 @@
   animation: marquee 40s linear infinite;
 }
 
-/* Slow Ken Burns drift for hero background */
+/* Slow Ken Burns drift for hero background (used only when no JS transform competes) */
 @keyframes ken-burns {
   0% { transform: scale(1.05) translate(0, 0); }
-  50% { transform: scale(1.15) translate(-1.5%, -1%); }
+  50% { transform: scale(1.12) translate(-1.5%, -1%); }
   100% { transform: scale(1.05) translate(0, 0); }
 }
 .ken-burns {
@@ -344,6 +344,18 @@
 }
 .drift-slow {
   animation: drift-slow 30s ease-in-out infinite;
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Clip-path reveal — image slides in from left */
@@ -401,7 +413,8 @@
   text-transform: uppercase;
   color: var(--muted-foreground);
   pointer-events: none;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left;
 }
 .avliya-input-wrap input:focus + label,
 .avliya-input-wrap input:not(:placeholder-shown) + label,
@@ -426,10 +439,28 @@
   background: var(--foreground);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .avliya-input-wrap:focus-within::after {
   transform: scaleX(1);
+}
+
+/* Handle WebKit autofill — keep the transparent background + floating label */
+.avliya-input-wrap input:-webkit-autofill,
+.avliya-input-wrap textarea:-webkit-autofill,
+.avliya-input-wrap input:-webkit-autofill:hover,
+.avliya-input-wrap input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--foreground);
+  -webkit-box-shadow: 0 0 0 1000px transparent inset;
+  transition: background-color 9999s ease-in-out 0s;
+  caret-color: var(--foreground);
+}
+/* When autofilled, force the label into the floated position */
+.avliya-input-wrap input:-webkit-autofill + label {
+  top: 0;
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  color: var(--foreground);
 }
 
 /* Selection styling */

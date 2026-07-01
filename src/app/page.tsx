@@ -10,6 +10,7 @@ import { Booking } from "@/components/site/booking";
 import { Gallery } from "@/components/site/gallery";
 import { ContactForm } from "@/components/site/contact-form";
 import { Footer } from "@/components/site/footer";
+import { ScrollToTop } from "@/components/site/scroll-to-top";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       <Gallery />
       <ContactForm />
       <Footer />
+      <ScrollToTop />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowRight, Check } from "lucide-react";
@@ -9,10 +9,16 @@ export function ContactForm() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     const obs = new IntersectionObserver(
-      ([e]) => e.isIntersecting && setVisible(true),
+      ([e]) => {
+        if (e.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
       { threshold: 0.1 }
     );
     if (ref.current) obs.observe(ref.current);
@@ -24,19 +30,26 @@ export function ContactForm() {
     setSubmitted(true);
   };
 
+  const ease = [0.22, 1, 0.36, 1] as const;
+
   return (
     <section id="contact" ref={ref} className="py-24 lg:py-36 bg-paper-texture relative">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left: heading + sales info */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 30 }}
             animate={visible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1, ease }}
             className="lg:col-span-5"
           >
             <div className="flex items-center gap-3 mb-8">
-              <span className="w-8 h-px bg-foreground/40" />
+              <motion.span
+                initial={prefersReduced ? false : { scaleX: 0 }}
+                animate={visible ? { scaleX: 1 } : {}}
+                transition={{ duration: 0.9, delay: 0.1, ease }}
+                className="w-8 h-px bg-foreground/40 origin-left"
+              />
               <p className="subheading-m text-muted-foreground">Contact</p>
             </div>
             <h2 className="heading-l sweep-fade leading-tight">
@@ -102,9 +115,9 @@ export function ContactForm() {
 
           {/* Right: form */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 30 }}
             animate={visible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1, delay: 0.2, ease }}
             className="lg:col-span-6 lg:col-start-7"
           >
             {submitted ? (
@@ -158,10 +171,10 @@ export function ContactForm() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
                   <FloatingInput id="phone" label="Phone" />
-                  <FloatingInput id="location" label="Site location" placeholder="Sarajevo, Mostar…" />
+                  <FloatingInput id="location" label="Site location" />
                 </div>
 
-                <FloatingInput id="size" label="Approx. size (m²)" placeholder="e.g. 120" />
+                <FloatingInput id="size" label="Approx. size (m²)" />
 
                 <div className="avliya-input-wrap">
                   <textarea
@@ -184,9 +197,9 @@ export function ContactForm() {
 
                 <motion.button
                   type="submit"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="group w-full sm:w-auto px-12 py-5 rounded-full bg-foreground text-background hover:bg-primary transition-colors text-sm font-medium tracking-wide uppercase flex items-center justify-center gap-3"
+                  whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                  className="group w-full sm:w-auto px-12 py-5 rounded-full bg-foreground text-background hover:bg-primary transition-colors duration-300 text-sm font-medium tracking-wide uppercase flex items-center justify-center gap-3"
                 >
                   <span>Send</span>
                   <ArrowRight
@@ -203,21 +216,21 @@ export function ContactForm() {
   );
 }
 
-/* Floating-label input — underlined, Italian garden elegance */
+/* Floating-label input — underlined, Italian garden elegance.
+ * Always uses placeholder=" " so the :placeholder-shown selector works
+ * correctly for the floating label effect. */
 function FloatingInput({
   id,
   label,
   type = "text",
-  placeholder,
 }: {
   id: string;
   label: string;
   type?: string;
-  placeholder?: string;
 }) {
   return (
     <div className="avliya-input-wrap">
-      <input id={id} type={type} placeholder={placeholder || " "} />
+      <input id={id} type={type} placeholder=" " autoComplete="off" />
       <label htmlFor={id}>{label}</label>
     </div>
   );

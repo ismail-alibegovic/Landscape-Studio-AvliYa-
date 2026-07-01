@@ -1,20 +1,28 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 export function Quote() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     const obs = new IntersectionObserver(
-      ([e]) => e.isIntersecting && setVisible(true),
+      ([e]) => {
+        if (e.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
       { threshold: 0.3 }
     );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
+
+  const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
     <section
@@ -23,16 +31,16 @@ export function Quote() {
     >
       <div className="mx-auto max-w-[1400px] px-6 lg:px-10 text-center relative">
         <motion.div
-          initial={{ scaleY: 0 }}
+          initial={prefersReduced ? false : { scaleY: 0 }}
           animate={visible ? { scaleY: 1 } : {}}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1, ease }}
           className="leaf-divider text-foreground/50 mx-auto mb-10 origin-top"
         />
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.2, ease }}
           className="font-serif font-light text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-tight"
         >
           <span className="text-muted-foreground/40">&ldquo;</span>A garden is
@@ -43,9 +51,9 @@ export function Quote() {
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={prefersReduced ? false : { opacity: 0 }}
           animate={visible ? { opacity: 1 } : {}}
-          transition={{ duration: 1, delay: 0.5 }}
+          transition={{ duration: 1, delay: 0.5, ease }}
           className="mt-12 flex items-center justify-center gap-4"
         >
           <span className="w-12 h-px bg-foreground/40" />
@@ -54,9 +62,9 @@ export function Quote() {
         </motion.div>
 
         <motion.div
-          initial={{ scaleY: 0 }}
+          initial={prefersReduced ? false : { scaleY: 0 }}
           animate={visible ? { scaleY: 1 } : {}}
-          transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1, delay: 0.6, ease }}
           className="leaf-divider text-foreground/50 mx-auto mt-10 origin-bottom"
         />
       </div>

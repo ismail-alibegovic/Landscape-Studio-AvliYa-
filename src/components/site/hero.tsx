@@ -1,39 +1,42 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const HERO_IMG = "/images/hero.png"; // AI-generated Italian cypress garden
+const HERO_IMG = "/images/hero.png";
 
 export function Hero() {
   const [mounted, setMounted] = useState(false);
+  const prefersReduced = useReducedMotion();
+
   const { scrollY } = useScroll();
-  const heroOpacity = useTransform(scrollY, [0, 600], [1, 0]);
-  const heroScale = useTransform(scrollY, [0, 600], [1, 1.08]);
-  const contentY = useTransform(scrollY, [0, 500], [0, 80]);
+  // Gentler parallax — opacity fades over 500px, content drifts up slightly
+  const heroOpacity = useTransform(scrollY, [0, 500], [1, 0]);
+  const contentY = useTransform(scrollY, [0, 500], [0, 60]);
+  // Subtle image parallax (separate from entrance animation)
+  const imgY = useTransform(scrollY, [0, 700], [0, 80]);
 
   useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 50);
+    const t = setTimeout(() => setMounted(true), 80);
     return () => clearTimeout(t);
   }, []);
 
+  const ease = [0.22, 1, 0.36, 1] as const;
+
   return (
-    <section id="top" className="relative h-screen min-h-[680px] w-full overflow-hidden">
-      {/* Background image with Ken Burns drift + scroll parallax */}
-      <motion.div
-        style={{ scale: heroScale }}
-        className="absolute inset-0"
-      >
+    <section id="top" className="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#2a201d]">
+      {/* Background image layer — handles entrance + scroll parallax */}
+      <motion.div style={{ y: prefersReduced ? 0 : imgY }} className="absolute inset-0">
         <motion.img
           src={HERO_IMG}
           alt="Italian garden — cypress-lined road leading toward a distant farmhouse"
-          className="h-full w-full object-cover ken-burns"
-          initial={{ scale: 1.2, opacity: 0 }}
-          animate={mounted ? { scale: 1.05, opacity: 1 } : {}}
-          transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1] }}
+          className="h-full w-full object-cover"
+          initial={prefersReduced ? false : { scale: 1.12, opacity: 0 }}
+          animate={mounted ? { scale: 1, opacity: 1 } : {}}
+          transition={{ duration: 1.8, ease, opacity: { duration: 1.2, ease } }}
         />
-        {/* Cinematic gradients */}
+        {/* Cinematic gradients — keep as static layers for stability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
       </motion.div>
@@ -47,24 +50,24 @@ export function Hero() {
 
       {/* Content */}
       <motion.div
-        style={{ opacity: heroOpacity, y: contentY }}
+        style={{ opacity: prefersReduced ? 1 : heroOpacity, y: prefersReduced ? 0 : contentY }}
         className="relative h-full mx-auto max-w-[1600px] px-6 lg:px-10 flex flex-col justify-end pb-20 lg:pb-28"
       >
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 30 }}
           animate={mounted ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.2, delay: 0.4, ease }}
           className="max-w-5xl"
         >
           <div className="flex items-center gap-4 mb-6 lg:mb-8">
             <motion.span
-              initial={{ scaleX: 0 }}
+              initial={prefersReduced ? false : { scaleX: 0 }}
               animate={mounted ? { scaleX: 1 } : {}}
-              transition={{ duration: 1, delay: 0.6 }}
+              transition={{ duration: 1, delay: 0.6, ease }}
               className="w-12 h-px bg-white/60 origin-left"
             />
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={prefersReduced ? false : { opacity: 0 }}
               animate={mounted ? { opacity: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.7 }}
               className="eyebrow text-white/80"
@@ -74,43 +77,25 @@ export function Hero() {
           </div>
 
           <h1 className="heading-xl text-white">
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "110%" }}
-                animate={mounted ? { y: 0 } : {}}
-                transition={{ duration: 1.1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="block"
-              >
-                Gardens with
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "110%" }}
-                animate={mounted ? { y: 0 } : {}}
-                transition={{ duration: 1.1, delay: 0.62, ease: [0.16, 1, 0.3, 1] }}
-                className="block"
-              >
-                a sense of
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "110%" }}
-                animate={mounted ? { y: 0 } : {}}
-                transition={{ duration: 1.1, delay: 0.74, ease: [0.16, 1, 0.3, 1] }}
-                className="block italic font-light text-white/90"
-              >
-                future.
-              </motion.span>
-            </span>
+            {["Gardens with", "a sense of", "future."].map((line, i) => (
+              <span key={i} className="block overflow-hidden pb-[0.05em]">
+                <motion.span
+                  initial={prefersReduced ? false : { y: "110%" }}
+                  animate={mounted ? { y: 0 } : {}}
+                  transition={{ duration: 1, delay: 0.5 + i * 0.1, ease }}
+                  className={`block ${i === 2 ? "italic font-light text-white/90" : ""}`}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
           </h1>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           animate={mounted ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1, delay: 1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1, delay: 0.95, ease }}
           className="mt-12 lg:mt-16 flex flex-col sm:flex-row sm:items-end justify-between gap-8"
         >
           <div className="max-w-md">
@@ -127,7 +112,7 @@ export function Hero() {
           >
             <span>Discover the studio</span>
             <ArrowDown
-              className="w-4 h-4 group-hover:translate-y-1 transition-transform"
+              className="w-4 h-4 group-hover:translate-y-1 transition-transform duration-300"
               strokeWidth={1.5}
             />
           </a>
