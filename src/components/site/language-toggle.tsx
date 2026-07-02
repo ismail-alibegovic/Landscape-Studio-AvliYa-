@@ -2,7 +2,6 @@
 
 import { useLanguage } from "@/lib/i18n/language-context";
 import { type Locale } from "@/lib/i18n/translations";
-import { motion } from "framer-motion";
 
 interface LanguageToggleProps {
   /** "light" = white text (for dark/transparent backgrounds like hero header)
@@ -12,9 +11,12 @@ interface LanguageToggleProps {
 }
 
 /**
- * Bilingual EN / BS toggle.
- * Shows both language codes; the active one is highlighted with a
- * sliding pill background.
+ * Bilingual EN / BS toggle — styled to match the header's elegant
+ * thin-uppercase-tracked-text aesthetic (same as "Contact us" / "Menu").
+ *
+ * Layout: `EN / BS` with a thin separator. The active language has full
+ * opacity + an animated underline (link-underline); the inactive one is
+ * faded and reveals the underline on hover. No pill backgrounds.
  */
 export function LanguageToggle({
   variant = "dark",
@@ -22,38 +24,38 @@ export function LanguageToggle({
 }: LanguageToggleProps) {
   const { locale, setLocale } = useLanguage();
 
-  const textColor = variant === "light" ? "text-white" : "text-foreground";
-  const inactiveColor = variant === "light" ? "text-white/55" : "text-muted-foreground";
+  const activeColor = variant === "light" ? "text-white" : "text-foreground";
+  const inactiveColor = variant === "light" ? "text-white/45" : "text-muted-foreground/60";
+  const separatorColor = variant === "light" ? "text-white/30" : "text-foreground/25";
 
   const locales: Locale[] = ["en", "bs"];
 
   return (
     <div
-      className={`relative inline-flex items-center gap-0.5 text-xs font-medium tracking-wide uppercase ${textColor} ${className}`}
+      className={`inline-flex items-center text-xs lg:text-sm font-medium tracking-wide uppercase ${activeColor} ${className}`}
       role="group"
       aria-label="Language selector"
     >
-      {locales.map((l) => {
+      {locales.map((l, i) => {
         const isActive = locale === l;
         return (
-          <button
-            key={l}
-            onClick={() => setLocale(l)}
-            className={`relative px-2 py-1 transition-colors duration-300 ${
-              isActive ? textColor : inactiveColor
-            } hover:${textColor}`}
-            aria-pressed={isActive}
-            aria-label={`Switch to ${l === "en" ? "English" : "Bosanski"}`}
-          >
-            {isActive && (
-              <motion.span
-                layoutId={`lang-pill-${variant}`}
-                className="absolute inset-0 rounded-full bg-current opacity-10"
-                transition={{ type: "spring", stiffness: 380, damping: 30 }}
-              />
+          <span key={l} className="inline-flex items-center">
+            {i > 0 && (
+              <span className={`mx-1.5 select-none ${separatorColor}`} aria-hidden>
+                /
+              </span>
             )}
-            <span className="relative z-10">{l.toUpperCase()}</span>
-          </button>
+            <button
+              onClick={() => setLocale(l)}
+              className={`link-underline transition-colors duration-300 ${
+                isActive ? activeColor : inactiveColor
+              } hover:${activeColor}`}
+              aria-pressed={isActive}
+              aria-label={`Switch to ${l === "en" ? "English" : "Bosanski"}`}
+            >
+              {l.toUpperCase()}
+            </button>
+          </span>
         );
       })}
     </div>
