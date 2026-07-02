@@ -69,8 +69,10 @@ function Word({
   const opacity = useTransform(progress, range, prefersReduced ? [1, 1] : [0.18, 1]);
   const y = useTransform(progress, range, prefersReduced ? [0, 0] : [8, 0]);
 
+  // padding-bottom + line-height padding prevents descender clipping
+  // from the overflow-hidden wrapper during the y-translate reveal
   return (
-    <span className="inline-block overflow-hidden mr-[0.25em]">
+    <span className="inline-block overflow-hidden pb-[0.15em] mr-[0.25em] align-top">
       <motion.span
         style={{ opacity, y }}
         className="inline-block"

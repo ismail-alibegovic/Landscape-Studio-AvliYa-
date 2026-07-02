@@ -92,7 +92,7 @@ export function Services() {
               scaleFrom={1.15}
               hoverScale={1.06}
               parallax={prefersReduced ? 0 : -20}
-              className="aspect-[3/4] bg-muted"
+              className="aspect-[4/6] lg:aspect-[5/6] bg-muted"
             />
           </motion.div>
           <motion.div
@@ -110,7 +110,7 @@ export function Services() {
               scaleFrom={1.15}
               hoverScale={1.06}
               parallax={prefersReduced ? 0 : 20}
-              className="aspect-[3/4] lg:aspect-[16/11] bg-muted"
+              className="aspect-[3/2] bg-muted"
             />
           </motion.div>
         </div>

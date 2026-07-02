@@ -119,7 +119,7 @@ export function StudioIntro() {
                 scaleFrom={1.15}
                 hoverScale={1.06}
                 parallax={prefersReduced ? 0 : arg.parallax}
-                className="aspect-[4/5] mb-6 bg-muted"
+                className="aspect-[4/3] mb-6 bg-muted"
                 overlay={
                   <div className="absolute top-4 left-4 text-white/90 eyebrow mix-blend-difference z-10">
                     0{i + 1}

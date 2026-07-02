@@ -127,7 +127,7 @@ export function Projects() {
               initial={prefersReduced ? false : { opacity: 0, x: 40 }}
               animate={visible ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 + i * 0.08, ease }}
-              className="group snap-start flex-shrink-0 w-[82vw] sm:w-[58vw] md:w-[46vw] lg:w-[34vw] xl:w-[28vw] max-w-[520px]"
+              className="group snap-start flex-shrink-0 w-[78vw] sm:w-[54vw] md:w-[42vw] lg:w-[31vw] xl:w-[26vw] max-w-[460px]"
             >
               <ImageReveal
                 src={p.image}
@@ -137,7 +137,7 @@ export function Projects() {
                 duration={1}
                 scaleFrom={1.12}
                 hoverScale={1.06}
-                className="aspect-[4/5] mb-6 bg-muted"
+                className="aspect-[5/6] mb-6 bg-muted"
                 overlay={
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
                     <span className="eyebrow text-white/95 bg-black/35 backdrop-blur-sm px-3 py-1.5 rounded-full">

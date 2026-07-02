@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { SweepHeading } from "./sweep-heading";
+import { ScrollReveal } from "./scroll-reveal";
 
 const STEPS = [
   {
@@ -43,8 +44,6 @@ const STEPS = [
 ];
 
 export function ProcessTimeline() {
-  // Attach scroll target to inner positioned container to avoid the
-  // "non-static position" warning from Framer Motion's useScroll.
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -63,7 +62,7 @@ export function ProcessTimeline() {
           obs.disconnect();
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.05 }
     );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
@@ -112,48 +111,134 @@ export function ProcessTimeline() {
           />
 
           {STEPS.map((step, i) => (
-            <motion.div
+            <ProcessStep
               key={step.no}
-              initial={prefersReduced ? false : { opacity: 0, y: 30 }}
-              animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 + i * 0.1, ease }}
-              className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12"
-            >
-              {/* Node */}
-              <motion.span
-                initial={prefersReduced ? false : { scale: 0 }}
-                animate={visible ? { scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + i * 0.1, type: "spring", stiffness: 200, damping: 18 }}
-                className="absolute -left-12 lg:-left-16 top-1 flex items-center justify-center"
-              >
-                <span className="w-3 h-3 rounded-full bg-foreground ring-4 ring-background" />
-              </motion.span>
-
-              <div className="lg:col-span-3">
-                <motion.p
-                  initial={prefersReduced ? false : { opacity: 0 }}
-                  animate={visible ? { opacity: 1 } : {}}
-                  transition={{ duration: 0.6, delay: 0.4 + i * 0.1, ease }}
-                  className="eyebrow text-muted-foreground/60 mb-2"
-                >
-                  {step.period}
-                </motion.p>
-                <p className="font-serif text-5xl lg:text-7xl text-foreground/15 tabular-nums leading-none">
-                  {step.no}
-                </p>
-              </div>
-              <div className="lg:col-span-4">
-                <h3 className="heading-m text-foreground">{step.title}</h3>
-              </div>
-              <div className="lg:col-span-5">
-                <p className="text-base lg:text-lg text-muted-foreground leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            </motion.div>
+              step={step}
+              index={i}
+              prefersReduced={prefersReduced}
+              ease={ease}
+            />
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+interface ProcessStepProps {
+  step: typeof STEPS[number];
+  index: number;
+  prefersReduced: boolean | null;
+  ease: readonly number[];
+}
+
+function ProcessStep({ step, index, prefersReduced }: ProcessStepProps) {
+  const stepRef = useRef<HTMLDivElement>(null);
+
+  // Each step's own scroll progress — reveal as it enters the viewport
+  const { scrollYProgress } = useScroll({
+    target: stepRef,
+    offset: ["start 0.85", "start 0.35"],
+  });
+
+  // Number reveals first (early in scroll)
+  const numberOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.4],
+    prefersReduced ? [1, 1] : [0, 1]
+  );
+  const numberY = useTransform(
+    scrollYProgress,
+    [0, 0.4],
+    prefersReduced ? [0, 0] : [20, 0]
+  );
+  const numberScale = useTransform(
+    scrollYProgress,
+    [0, 0.5],
+    prefersReduced ? [1, 1] : [0.9, 1]
+  );
+
+  // Period label reveals with the number
+  const periodOpacity = useTransform(
+    scrollYProgress,
+    [0.1, 0.5],
+    prefersReduced ? [1, 1] : [0, 1]
+  );
+
+  // Title reveals next
+  const titleOpacity = useTransform(
+    scrollYProgress,
+    [0.2, 0.6],
+    prefersReduced ? [1, 1] : [0, 1]
+  );
+  const titleY = useTransform(
+    scrollYProgress,
+    [0.2, 0.6],
+    prefersReduced ? [0, 0] : [25, 0]
+  );
+
+  // Description reveals last (wordier, needs more time)
+  const descOpacity = useTransform(
+    scrollYProgress,
+    [0.3, 0.8],
+    prefersReduced ? [1, 1] : [0, 1]
+  );
+  const descY = useTransform(
+    scrollYProgress,
+    [0.3, 0.8],
+    prefersReduced ? [0, 0] : [20, 0]
+  );
+
+  // Node dot pops in
+  const nodeScale = useTransform(
+    scrollYProgress,
+    [0, 0.3],
+    prefersReduced ? [1, 1] : [0, 1]
+  );
+
+  return (
+    <div
+      ref={stepRef}
+      className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12"
+    >
+      {/* Node */}
+      <motion.span
+        style={{ scale: nodeScale }}
+        className="absolute -left-12 lg:-left-16 top-1 flex items-center justify-center"
+      >
+        <span className="w-3 h-3 rounded-full bg-foreground ring-4 ring-background" />
+      </motion.span>
+
+      <div className="lg:col-span-3">
+        <motion.p
+          style={{ opacity: periodOpacity }}
+          className="eyebrow text-muted-foreground/60 mb-2"
+        >
+          {step.period}
+        </motion.p>
+        <motion.p
+          style={{ opacity: numberOpacity, y: numberY, scale: numberScale }}
+          className="font-serif text-5xl lg:text-7xl text-foreground/15 tabular-nums leading-none"
+        >
+          {step.no}
+        </motion.p>
+      </div>
+      <div className="lg:col-span-4">
+        <motion.h3
+          style={{ opacity: titleOpacity, y: titleY }}
+          className="heading-m text-foreground"
+        >
+          {step.title}
+        </motion.h3>
+      </div>
+      <div className="lg:col-span-5">
+        <motion.p
+          style={{ opacity: descOpacity, y: descY }}
+          className="text-base lg:text-lg text-muted-foreground leading-relaxed"
+        >
+          {step.description}
+        </motion.p>
+      </div>
+    </div>
   );
 }
