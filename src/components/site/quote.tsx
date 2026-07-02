@@ -2,8 +2,10 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/lib/i18n/language-context";
 
 export function Quote() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -43,11 +45,12 @@ export function Quote() {
           transition={{ duration: 1.2, ease }}
           className="font-serif font-light text-foreground text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-tight"
         >
-          <span className="text-muted-foreground/40">&ldquo;</span>A garden is
-          never finished — it is a slow conversation between
-          <span className="italic"> architecture</span>,
-          <span className="italic"> light</span>, and the
-          <span className="italic"> seasons</span>.<span className="text-muted-foreground/40">&rdquo;</span>
+          <span className="text-muted-foreground/40">&ldquo;</span>
+          {t.quote.part1}
+          <span className="italic"> {t.quote.word1}</span>,
+          <span className="italic"> {t.quote.word2}</span>, and the
+          <span className="italic"> {t.quote.word3}</span>.{t.quote.part2}
+          <span className="text-muted-foreground/40">&rdquo;</span>
         </motion.p>
 
         <motion.div
@@ -57,7 +60,7 @@ export function Quote() {
           className="mt-12 flex items-center justify-center gap-4"
         >
           <span className="w-12 h-px bg-foreground/40" />
-          <p className="eyebrow text-muted-foreground">Avliya Landscape Studio</p>
+          <p className="eyebrow text-muted-foreground">{t.quote.attribution}</p>
           <span className="w-12 h-px bg-foreground/40" />
         </motion.div>
 

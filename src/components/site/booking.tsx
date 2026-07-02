@@ -3,8 +3,10 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { useT } from "@/lib/i18n/language-context";
 
 export function Booking() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -13,7 +15,6 @@ export function Booking() {
     target: ref,
     offset: ["start end", "end start"],
   });
-  // Gentler parallax — y-drift only, no scale
   const bgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   useEffect(() => {
@@ -37,7 +38,6 @@ export function Booking() {
       ref={ref}
       className="relative py-32 lg:py-48 bg-[#2a201d] text-secondary overflow-hidden"
     >
-      {/* Parallax background image — y-drift only */}
       <motion.div
         style={{ y: prefersReduced ? 0 : bgY }}
         className="absolute -inset-[10%]"
@@ -67,7 +67,7 @@ export function Booking() {
                 transition={{ duration: 0.9, delay: 0.1, ease }}
                 className="w-8 h-px bg-secondary/40 origin-left"
               />
-              <p className="subheading-m text-secondary/60">Book a consultation</p>
+              <p className="subheading-m text-secondary/60">{t.booking.eyebrow}</p>
             </div>
 
             <h2 className="heading-xl sweep-fade-light leading-[0.95]">
@@ -78,7 +78,7 @@ export function Booking() {
                   transition={{ duration: 1, delay: 0.1, ease }}
                   className="block"
                 >
-                  Let&apos;s compose
+                  {t.booking.line1}
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.05em]">
@@ -88,7 +88,7 @@ export function Booking() {
                   transition={{ duration: 1, delay: 0.22, ease }}
                   className="block italic font-light"
                 >
-                  your garden.
+                  {t.booking.line2}
                 </motion.span>
               </span>
             </h2>
@@ -99,9 +99,7 @@ export function Booking() {
               transition={{ duration: 1, delay: 0.4, ease }}
               className="mt-10 text-lg lg:text-xl text-secondary/80 leading-relaxed max-w-xl font-light"
             >
-              Book a first conversation with our studio. We will read the site
-              together and explore what the garden could become — over the next
-              season, and over the next decade.
+              {t.booking.description}
             </motion.p>
           </motion.div>
 
@@ -112,13 +110,13 @@ export function Booking() {
             className="lg:col-span-5 lg:col-start-8 space-y-8"
           >
             <div>
-              <p className="eyebrow text-secondary/50 mb-3">Studio</p>
-              <p className="font-serif text-xl text-secondary">Sarajevo, Bosnia &amp; Herzegovina</p>
-              <p className="text-secondary/70 mt-1">By appointment only</p>
+              <p className="eyebrow text-secondary/50 mb-3">{t.booking.studioLabel}</p>
+              <p className="font-serif text-xl text-secondary">{t.booking.studioValue}</p>
+              <p className="text-secondary/70 mt-1">{t.booking.appointment}</p>
             </div>
 
             <div className="pt-8 border-t border-secondary/15 space-y-3">
-              <p className="eyebrow text-secondary/50 mb-3">Direct</p>
+              <p className="eyebrow text-secondary/50 mb-3">{t.booking.directLabel}</p>
               <a
                 href="mailto:mirna.krpo.la@gmail.com"
                 className="block font-serif text-lg text-secondary link-underline"
@@ -141,7 +139,7 @@ export function Booking() {
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
               className="group inline-flex items-center gap-3 mt-6 px-7 py-4 bg-secondary text-[#2a201d] rounded-full text-sm font-medium tracking-wide uppercase hover:bg-white transition-colors duration-300"
             >
-              <span>Start a project</span>
+              <span>{t.booking.cta}</span>
               <ArrowRight
                 className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
                 strokeWidth={1.5}

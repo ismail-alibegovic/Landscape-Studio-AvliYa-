@@ -5,65 +5,19 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ImageReveal } from "./image-reveal";
 import { SweepHeading } from "./sweep-heading";
+import { useT } from "@/lib/i18n/language-context";
 
-const PROJECTS = [
-  {
-    title: "Courtyard in the Old Town",
-    location: "Sarajevo, BA",
-    year: "2024",
-    type: "Exterior",
-    image: "/images/project-1.png",
-    description:
-      "A sheltered courtyard for a restored townhouse — limestone, hornbeam, and a fountain that marks the hours.",
-  },
-  {
-    title: "Terrace above the Miljacka",
-    location: "Sarajevo, BA",
-    year: "2024",
-    type: "Exterior",
-    image: "/images/project-2.png",
-    description:
-      "A long terrace planted with ornamental grasses that move with the river wind and hold their form through winter.",
-  },
-  {
-    title: "Green Interior, Residential",
-    location: "Sarajevo, BA",
-    year: "2023",
-    type: "Interior",
-    image: "/images/project-3.png",
-    description:
-      "A double-height living wall composed of ferns, pothos, and philodendrons — a small forest inside the home.",
-  },
-  {
-    title: "Hillside Garden, Bjelašnica",
-    location: "Bjelašnica, BA",
-    year: "2023",
-    type: "Exterior",
-    image: "/images/project-4.png",
-    description:
-      "A mountain garden of native shrubs, stone, and perennials — designed to disappear under snow and return each spring.",
-  },
-  {
-    title: "Cypress Walk, Mostar",
-    location: "Mostar, BA",
-    year: "2022",
-    type: "Exterior",
-    image: "/images/project-5.png",
-    description:
-      "A gravel allée of Italian cypress underplanted with lavender and santolina — Mediterranean form against Herzegovinian stone.",
-  },
-  {
-    title: "Pergola & Rose Walk",
-    location: "Ilidža, BA",
-    year: "2022",
-    type: "Exterior",
-    image: "/images/project-6.png",
-    description:
-      "A walk of climbing roses and wisteria under a steel pergola, underplanted with salvia and catmint.",
-  },
+const PROJECT_IMAGES = [
+  "/images/project-1.png",
+  "/images/project-2.png",
+  "/images/project-3.png",
+  "/images/project-4.png",
+  "/images/project-5.png",
+  "/images/project-6.png",
 ];
 
 export function Projects() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -105,23 +59,22 @@ export function Projects() {
                 transition={{ duration: 0.9, delay: 0.1, ease }}
                 className="w-8 h-px bg-foreground/40 origin-left"
               />
-              <p className="subheading-m text-muted-foreground">Selected Projects</p>
+              <p className="subheading-m text-muted-foreground">{t.projects.eyebrow}</p>
             </motion.div>
           </div>
           <div className="lg:col-span-8">
             <SweepHeading
               as="h2"
               className="heading-l text-foreground"
-              text="A selection of gardens, courtyards, and green interiors across Bosnia & Herzegovina."
+              text={t.projects.heading}
             />
           </div>
         </div>
       </div>
 
-      {/* Horizontal scroll */}
       <div className="relative">
         <div className="flex gap-6 lg:gap-10 overflow-x-auto no-scrollbar px-6 lg:px-10 pb-8 snap-x snap-mandatory">
-          {PROJECTS.map((p, i) => (
+          {t.projects.items.map((p, i) => (
             <motion.article
               key={i}
               initial={prefersReduced ? false : { opacity: 0, x: 40 }}
@@ -130,7 +83,7 @@ export function Projects() {
               className="group snap-start flex-shrink-0 w-[78vw] sm:w-[54vw] md:w-[42vw] lg:w-[31vw] xl:w-[26vw] max-w-[460px]"
             >
               <ImageReveal
-                src={p.image}
+                src={PROJECT_IMAGES[i]}
                 alt={p.title}
                 direction="bottom"
                 delay={i * 0.04}
@@ -162,18 +115,14 @@ export function Projects() {
               </p>
             </motion.article>
           ))}
-          {/* spacer for end */}
           <div className="flex-shrink-0 w-6 lg:w-10" aria-hidden />
         </div>
       </div>
 
-      {/* Hint */}
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10 mt-12 flex items-center justify-between relative">
-        <p className="eyebrow text-muted-foreground/60">
-          Drag horizontally to explore →
-        </p>
+        <p className="eyebrow text-muted-foreground/60">{t.projects.hint}</p>
         <a href="#contact" className="eyebrow text-foreground link-underline">
-          Start a project
+          {t.projects.startProject}
         </a>
       </div>
     </section>

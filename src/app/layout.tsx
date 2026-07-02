@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { LanguageProvider } from "@/lib/i18n/language-context";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -31,6 +32,9 @@ export const metadata: Metadata = {
     "Bosnia",
     "perennials",
     "ornamental grasses",
+    "pejzažna arhitektura",
+    "hortikultura",
+    "vrt",
   ],
   authors: [{ name: "Avliya Landscape Studio" }],
   openGraph: {
@@ -57,7 +61,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${fraunces.variable} antialiased bg-background text-foreground`}
       >
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <Toaster />
       </body>
     </html>

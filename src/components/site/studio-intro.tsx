@@ -4,39 +4,19 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ImageReveal } from "./image-reveal";
 import { SweepHeading } from "./sweep-heading";
+import { useT } from "@/lib/i18n/language-context";
 
-const ARGUMENTS = [
-  {
-    title:
-      "A studio where horticulture meets architectural precision at every scale",
-    image: "/images/studio-1.png",
-    caption: "Planting composition",
-    parallax: -30,
-  },
-  {
-    title:
-      "Exterior landscapes shaped by light, season, and the rhythm of the site",
-    image: "/images/studio-2.png",
-    caption: "Garden in autumn light",
-    parallax: 30,
-  },
-  {
-    title:
-      "Interior landscapes that bring living greenery into the daily rhythm of a home",
-    image: "/images/studio-3.png",
-    caption: "Indoor greenery",
-    parallax: -30,
-  },
-  {
-    title:
-      "A practice rooted in Sarajevo, designed for the climate of the Balkans",
-    image: "/images/studio-4.png",
-    caption: "Native perennials",
-    parallax: 30,
-  },
+const IMAGES = [
+  "/images/studio-1.png",
+  "/images/studio-2.png",
+  "/images/studio-3.png",
+  "/images/studio-4.png",
 ];
 
+const PARALLAX = [-30, 30, -30, 30];
+
 export function StudioIntro() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -60,7 +40,6 @@ export function StudioIntro() {
   return (
     <section id="studio" ref={ref} className="py-24 lg:py-36 bg-stone-texture relative">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10 relative">
-        {/* Section header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 lg:mb-24">
           <div className="lg:col-span-4">
             <motion.div
@@ -75,16 +54,14 @@ export function StudioIntro() {
                 transition={{ duration: 0.9, delay: 0.1, ease }}
                 className="w-8 h-px bg-foreground/40 origin-left"
               />
-              <p className="subheading-m text-muted-foreground">
-                Avliya Landscape Studio
-              </p>
+              <p className="subheading-m text-muted-foreground">{t.studio.eyebrow}</p>
             </motion.div>
           </div>
           <div className="lg:col-span-8">
             <SweepHeading
               as="h2"
               className="heading-l text-foreground"
-              text="A studio at the intersection of nature, architecture, and the quiet rhythm of the seasons."
+              text={t.studio.heading}
             />
             <motion.p
               initial={prefersReduced ? false : { opacity: 0, y: 20 }}
@@ -92,17 +69,13 @@ export function StudioIntro() {
               transition={{ duration: 1, delay: 0.3, ease }}
               className="mt-8 text-base lg:text-lg text-muted-foreground leading-relaxed max-w-2xl"
             >
-              We design and build exterior and interior landscapes — gardens,
-              courtyards, terraces, and green interiors — composed with
-              perennials, ornamental grasses, and woody species chosen for the
-              Balkan climate and the life of the people who inhabit them.
+              {t.studio.description}
             </motion.p>
           </div>
         </div>
 
-        {/* Argument grid — clean 2x2 with alternating parallax */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 lg:gap-x-12 lg:gap-y-24">
-          {ARGUMENTS.map((arg, i) => (
+          {t.studio.cards.map((arg, i) => (
             <motion.article
               key={i}
               initial={prefersReduced ? false : { opacity: 0, y: 40 }}
@@ -111,14 +84,14 @@ export function StudioIntro() {
               className="group"
             >
               <ImageReveal
-                src={arg.image}
+                src={IMAGES[i]}
                 alt={arg.caption}
                 direction="bottom"
                 delay={0.15 + i * 0.08}
                 duration={1.1}
                 scaleFrom={1.15}
                 hoverScale={1.06}
-                parallax={prefersReduced ? 0 : arg.parallax}
+                parallax={prefersReduced ? 0 : PARALLAX[i]}
                 className="aspect-[4/3] mb-6 bg-muted"
                 overlay={
                   <div className="absolute top-4 left-4 text-white/90 eyebrow mix-blend-difference z-10">

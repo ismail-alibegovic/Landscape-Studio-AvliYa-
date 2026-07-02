@@ -5,26 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ImageReveal } from "./image-reveal";
 import { SweepHeading } from "./sweep-heading";
-
-const SERVICES = [
-  {
-    title: "Spacious floor-to-ceiling planting",
-    description:
-      "Layered compositions of trees, shrubs, and perennials that frame views and create depth from every window.",
-  },
-  {
-    title: "Ceiling heights of mature woody species",
-    description:
-      "Hornbeam, amelanchier, and parrotia trained as living architecture — structure that holds the garden through every season.",
-  },
-  {
-    title: "Enchanting perennial & grass borders",
-    description:
-      "Long-season borders of salvia, nepeta, calamagrostis, and miscanthus — composed for movement, light, and pollinators.",
-  },
-];
+import { useT } from "@/lib/i18n/language-context";
 
 export function Services() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -48,7 +32,6 @@ export function Services() {
   return (
     <section id="services" ref={ref} className="py-24 lg:py-36 bg-paper-texture relative">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10 relative">
-        {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-16 lg:mb-24">
           <div className="lg:col-span-4">
             <motion.div
@@ -63,19 +46,18 @@ export function Services() {
                 transition={{ duration: 0.9, delay: 0.1, ease }}
                 className="w-8 h-px bg-foreground/40 origin-left"
               />
-              <p className="subheading-m text-muted-foreground">Interior &amp; Exterior</p>
+              <p className="subheading-m text-muted-foreground">{t.services.eyebrow}</p>
             </motion.div>
           </div>
           <div className="lg:col-span-8">
             <SweepHeading
               as="h2"
               className="heading-l text-foreground"
-              text="Gardens, courtyards, and green interiors — designed for the life that flows through them."
+              text={t.services.heading}
             />
           </div>
         </div>
 
-        {/* Two image section — asymmetric with directional reveals */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-20 lg:mb-28">
           <motion.div
             initial={prefersReduced ? false : { opacity: 0 }}
@@ -85,7 +67,7 @@ export function Services() {
           >
             <ImageReveal
               src="/images/service-1.png"
-              alt="Mature woody species in a designed garden"
+              alt={t.services.list[0].title}
               direction="left"
               delay={0.1}
               duration={1.2}
@@ -103,7 +85,7 @@ export function Services() {
           >
             <ImageReveal
               src="/images/service-2.png"
-              alt="Perennial border in summer"
+              alt={t.services.list[1].title}
               direction="right"
               delay={0.2}
               duration={1.3}
@@ -115,9 +97,8 @@ export function Services() {
           </motion.div>
         </div>
 
-        {/* Services list */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-          {SERVICES.map((s, i) => (
+          {t.services.list.map((s, i) => (
             <motion.article
               key={i}
               initial={prefersReduced ? false : { opacity: 0, y: 30 }}
@@ -140,27 +121,15 @@ export function Services() {
           ))}
         </div>
 
-        {/* Service tags */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.8, ease }}
           className="mt-20 lg:mt-28 pt-12 border-t border-border"
         >
-          <p className="eyebrow text-muted-foreground/60 mb-6">Capabilities</p>
+          <p className="eyebrow text-muted-foreground/60 mb-6">{t.services.capabilitiesLabel}</p>
           <div className="flex flex-wrap gap-3 lg:gap-4">
-            {[
-              "Exterior landscape design",
-              "Interior green design",
-              "Horticulture & planting",
-              "Courtyards & terraces",
-              "Living walls",
-              "Lighting design",
-              "Irrigation systems",
-              "Seasonal maintenance",
-              "Native plant communities",
-              "Garden architecture",
-            ].map((tag) => (
+            {t.services.capabilities.map((tag) => (
               <span
                 key={tag}
                 className="px-4 py-2 border border-border rounded-full text-sm text-foreground hover:bg-foreground hover:text-background transition-colors duration-300 cursor-default"
